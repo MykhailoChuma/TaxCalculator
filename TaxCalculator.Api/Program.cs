@@ -11,8 +11,11 @@ using TaxCalculator.Application.TaxStrategies;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddDbContext<TaxDbContext>(options => 
-   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<TaxDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        b => b.MigrationsAssembly("TaxCalculator.Infrastructure")
+    )); 
 builder.Services.AddScoped<ITaxBandRepository, TaxBandRepository>();
 builder.Services.AddScoped<ITaxCalculationStrategy, TaxCalculationStrategy>();
 builder.Services.AddScoped<CalculateSalaryUseCase>();

@@ -1,4 +1,4 @@
-# Tax Calculator API
+# Tax Calculator API (https://github.com/MykhailoChuma/TaxCalculator)
 
 Web API for simulating tax calculations, based on progressive tax rules in GB.
 Built on **.NET 8**.
@@ -9,6 +9,7 @@ Additionally, it is created using Onion architecture, so it is open for future e
 *   **Database:** MS SQL
 *   **Documentation:** Swagger / OpenAPI
 *   **Testing:** xUnit / FluentAssertions as a single example, for understanding of use.
+*   **Containerization** Simple example demonstrating how api can start in Docker container.
 
 
 ## Getting started
@@ -16,19 +17,24 @@ Additionally, it is created using Onion architecture, so it is open for future e
 ### Prerequisites
 - [.NET 8 SDK](https://dotnet.microsoft.com)
 - Any IDE (VS Code, Visual Studio 2022)
-- Docker Desktop is installed and running (in case you want to use it).
 - SQL Server on the host machine with **SQL Server Authentication** enabled.
+- Docker Desktop is installed and running (in case you want to use it).
+
 - TCP/IP protocol enabled in SQL Server Configuration Manager 
 
 ### Local Setup
-- Clone from repository.
-- Change connection string to use your proper Sql server in appsettings.json file in case you dont want to use Docker.
-- If you use Docker - connection string to database should be places as a secret into .env file, in the roor folder, like DB_PASSWORD=<InsertYourPasswordHere> 
+- Clone from repository (https://github.com/MykhailoChuma/TaxCalculator).
+- Change connection string to use your proper Sql server in appsettings.json file in case you are testing in IDE.
 - Run an IDE (TaxCalculatior.Api should be set as main project). 
-Migrations should create Table TaxBound and seed with data
-- Once the application is up and running, you can explore the interactive Swagger UI at:
-http://localhost:5000/swagger or http://localhost:32770/swagger (depending what way of start you use).
+- If everything is OK - migrations should create table TaxBound and seed with data in your database, 
+swagger should start on http://localhost:5000/swagger.
 
+- In case you use Docker - connection string to database should be placed as a secret into .env file, in the roor folder, like DB_PASSWORD=<InsertYourPasswordHere> 
+- Once the application is up and running, you can explore the interactive Swagger UI at:
+http://localhost:32770/swagger.
+
+
+- Do not consider this as readme part, just for demonstration purposes or additional help material.
 In case there is a need to create Database manually, use next sql please:
 
 Create table TaxBands
