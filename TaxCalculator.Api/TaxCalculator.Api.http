@@ -1,0 +1,10 @@
+@TaxCalculator.Api_HostAddress = http://localhost:5012
+
+POST {{TaxCalculator.Api_HostAddress}}/Salary/calculate
+Content-Type: application/json
+
+{
+  "amount": 1000,
+  "taxRate": 18
+}
+
