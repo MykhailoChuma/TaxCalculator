@@ -29,6 +29,7 @@ var app = builder.Build();
 
 // Create Database and seed data.
 app.ApplyMigrationsWithRetry();
+app.EnsureSeedData();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
