@@ -1,11 +1,12 @@
 using Microsoft.EntityFrameworkCore;
-using TaxCalculator.Infrastructure;
-using TaxCalculator.Domain;
-using TaxCalculator.Infrastructure.Data;
+using TaxCalculator.Application.Handlers;
 using TaxCalculator.Application.Interfaces;
-using TaxCalculator.Application.UseCases;
-using TaxCalculator.Infrastructure.Repositories;
 using TaxCalculator.Application.TaxStrategies;
+using TaxCalculator.Application.UseCases;
+using TaxCalculator.Domain;
+using TaxCalculator.Infrastructure;
+using TaxCalculator.Infrastructure.Data;
+using TaxCalculator.Infrastructure.Repositories;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,7 +19,9 @@ builder.Services.AddDbContext<TaxDbContext>(options =>
     )); 
 builder.Services.AddScoped<ITaxBandRepository, TaxBandRepository>();
 builder.Services.AddScoped<ITaxCalculationStrategy, TaxCalculationStrategy>();
-builder.Services.AddScoped<CalculateSalaryUseCase>();
+builder.Services.AddSingleton<IEventProducer, KafkaProducer>();
+builder.Services.AddScoped<SalaryCalculateUseCase>();
+builder.Services.AddScoped<SalaryCalculatedHandler>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

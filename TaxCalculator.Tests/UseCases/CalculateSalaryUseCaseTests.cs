@@ -47,7 +47,7 @@ namespace TaxCalculator.Tests.UseCases
              .Setup(s => s.Calculate(30000))
              .ReturnsAsync(expectedResponse);
 
-         var useCase = new CalculateSalaryUseCase(mockStrategy.Object);
+         var useCase = new SalaryCalculateUseCase(mockStrategy.Object);
 
          // Act
          var result = await useCase.ExecuteAsync(request);

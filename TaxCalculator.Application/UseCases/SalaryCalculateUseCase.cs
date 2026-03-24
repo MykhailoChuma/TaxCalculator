@@ -3,11 +3,11 @@ using TaxCalculator.Application.Interfaces;
 
 namespace TaxCalculator.Application.UseCases
 {
-   public class CalculateSalaryUseCase
+   public class SalaryCalculateUseCase
    {
       private readonly ITaxCalculationStrategy _strategy;
 
-      public CalculateSalaryUseCase(ITaxCalculationStrategy strategy)
+      public SalaryCalculateUseCase(ITaxCalculationStrategy strategy)
       {
          _strategy = strategy;
       }

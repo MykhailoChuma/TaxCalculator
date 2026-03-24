@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   api:
     image: my-web-api
@@ -13,8 +11,10 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__DefaultConnection=Server=db;Database=TaxCalculator;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True
+      - Kafka__BootstrapServers=kafka:9092
     depends_on:
       - db
+      - kafka
 
   db:
     image: mcr.microsoft.com/mssql/server:latest
@@ -25,3 +25,52 @@ services:
       - MSSQL_SA_PASSWORD=${DB_PASSWORD}
     ports:
       - "1433:1433"
+
+  dbcli:
+    image: mcr.microsoft.com/mssql-tools
+    entrypoint: ["sleep", "infinity"]
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+  kafka:
+    networks:
+      - kafka_network
+    image: confluentinc/cp-kafka:latest
+    container_name: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      CLUSTER_ID: 760e3f9d-5cee-4b98-bb56-dc5b1c35f7cb
+      KAFKA_PROCESS_ROLES: broker,controller
+      
+      KAFKA_LISTENERS: INTERNAL://kafka:19092,EXTERNAL://0.0.0.0:9092,CONTROLLER://kafka:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:19092,EXTERNAL://127.0.0.1:9092,CONTROLLER://kafka:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_BROKER_ID: 1
+      
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+  
+  schema-registry:
+    networks:
+      - kafka_network
+    image: confluentinc/cp-schema-registry:latest
+    container_name: schemaregistry
+    hostname: schema-registry
+    ports:
+      - "8081:8081"
+    depends_on:
+      - kafka
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: 'kafka:19092'
+      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+          
+networks:
+  kafka_network:
